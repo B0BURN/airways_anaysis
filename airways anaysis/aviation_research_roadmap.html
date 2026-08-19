@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Uzbekistan Civil Aviation — Research Roadmap</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap');
+
+  :root{
+    --ink:#1c2430;
+    --ink-soft:#4a5568;
+    --paper:#f6f5f1;
+    --frame:#ffffff;
+    --line:#d8d5cb;
+    --navy:#22364d;
+    --amber:#c8842e;
+    --amber-soft:#f3e2c7;
+    --teal:#2f6f66;
+    --teal-soft:#dcebe8;
+    --coral:#a4442e;
+    --coral-soft:#f1ddd6;
+  }
+
+  *{ box-sizing:border-box; }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    padding:56px 24px 120px;
+  }
+
+  .board{
+    max-width:1040px;
+    margin:0 auto;
+  }
+
+  .board-header{
+    margin-bottom:56px;
+  }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--amber);
+    margin-bottom:14px;
+  }
+
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:40px;
+    line-height:1.15;
+    margin:0 0 16px;
+    max-width:680px;
+  }
+
+  .board-header p{
+    font-size:16px;
+    line-height:1.65;
+    color:var(--ink-soft);
+    max-width:640px;
+    margin:0;
+  }
+
+  .rail{
+    position:relative;
+    padding-left:0;
+  }
+
+  .rail::before{
+    content:"";
+    position:absolute;
+    left:39px;
+    top:14px;
+    bottom:60px;
+    width:1px;
+    background:var(--line);
+  }
+
+  .frame{
+    position:relative;
+    display:grid;
+    grid-template-columns:80px 1fr;
+    gap:0 28px;
+    margin-bottom:36px;
+  }
+
+  .stage-num{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:30px;
+    color:var(--frame);
+    background:var(--navy);
+    width:56px;
+    height:56px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    z-index:1;
+  }
+
+  .frame.cat-position .stage-num{ background:var(--navy); }
+  .frame.cat-cost .stage-num{ background:var(--teal); }
+  .frame.cat-demand .stage-num{ background:var(--teal); }
+  .frame.cat-finance .stage-num{ background:var(--amber); }
+  .frame.cat-opportunity .stage-num{ background:var(--amber); }
+  .frame.cat-diagnosis .stage-num{ background:var(--coral); }
+  .frame.cat-conclusion .stage-num{ background:var(--coral); }
+
+  .card{
+    background:var(--frame);
+    border:1px solid var(--line);
+    border-radius:4px;
+    padding:28px 32px;
+  }
+
+  .frame.cat-position .card{ border-left:4px solid var(--navy); }
+  .frame.cat-cost .card, .frame.cat-demand .card{ border-left:4px solid var(--teal); }
+  .frame.cat-finance .card, .frame.cat-opportunity .card{ border-left:4px solid var(--amber); }
+  .frame.cat-diagnosis .card, .frame.cat-conclusion .card{ border-left:4px solid var(--coral); }
+
+  .tag{
+    display:inline-block;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding:4px 10px;
+    border-radius:100px;
+    margin-bottom:14px;
+  }
+
+  .cat-position .tag{ background:#e7edf2; color:var(--navy); }
+  .cat-cost .tag, .cat-demand .tag{ background:var(--teal-soft); color:var(--teal); }
+  .cat-finance .tag, .cat-opportunity .tag{ background:var(--amber-soft); color:var(--amber); }
+  .cat-diagnosis .tag, .cat-conclusion .tag{ background:var(--coral-soft); color:var(--coral); }
+
+  .card h2{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:22px;
+    margin:0 0 6px;
+  }
+
+  .card .why{
+    font-size:14px;
+    color:var(--ink-soft);
+    margin:0 0 20px;
+    line-height:1.5;
+    font-style:italic;
+  }
+
+  ul.items{
+    margin:0;
+    padding:0;
+    list-style:none;
+  }
+
+  ul.items li{
+    position:relative;
+    padding-left:20px;
+    margin-bottom:14px;
+    font-size:15px;
+    line-height:1.65;
+    color:var(--ink);
+  }
+
+  ul.items li:last-child{ margin-bottom:0; }
+
+  ul.items li::before{
+    content:"—";
+    position:absolute;
+    left:0;
+    color:var(--ink-soft);
+  }
+
+  .connector{
+    grid-column:2;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    margin:-16px 0 20px;
+    padding-left:2px;
+  }
+
+  .connector span{
+    background:var(--paper);
+  }
+
+  footer{
+    max-width:1040px;
+    margin:40px auto 0;
+    padding-top:24px;
+    border-top:1px solid var(--line);
+    font-size:13px;
+    color:var(--ink-soft);
+    font-family:'IBM Plex Mono',monospace;
+  }
+
+  @media (max-width:640px){
+    .frame{ grid-template-columns:48px 1fr; gap:0 16px; }
+    .stage-num{ width:40px; height:40px; font-size:20px; }
+    .rail::before{ left:23px; }
+    h1{ font-size:30px; }
+    .card{ padding:22px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="board">
+
+  <div class="board-header">
+    <div class="eyebrow">Research roadmap — draft v2</div>
+    <h1>Uzbekistan civil aviation: current structure, problems, opportunities</h1>
+    <p>Reorganized from the supervisor's working notes into one continuous, executable sequence. Every original point is kept in full — nothing shortened — only regrouped so each stage builds on the evidence of the one before it.</p>
+  </div>
+
+  <div class="rail">
+
+    <div class="frame cat-position">
+      <div class="stage-num">1</div>
+      <div class="card">
+        <span class="tag">Baseline</span>
+        <h2>Benchmarking</h2>
+        <p class="why">Establishes the comparative yardstick everything later gets measured against.</p>
+        <ul class="items">
+          <li>Make a benchmark: compare different airlines per 100 km — for example, different rates per 100 km for local companies vs international companies.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="connector"><span>↓ once the baseline exists, place the current market inside it</span></div>
+
+    <div class="frame cat-position">
+      <div class="stage-num">2</div>
+      <div class="card">
+        <span class="tag">Positioning</span>
+        <h2>Market overview &amp; positioning</h2>
+        <p class="why">Where the market stands today, and where the country sits geographically, before touching costs or prices.</p>
+        <ul class="items">
+          <li>Current conditions of the market.</li>
+          <li>Can we somehow optimize the operational point, or explore other directions?</li>
+          <li>Do we have demand for new planes with more optimizations? For example, for international flights the planes are not going full-packed, and the burden of the fixed costs falls onto the existing flying customers.</li>
+          <li>Analysis of the location of our country, compared with different countries (transit potential).</li>
+          <li>How many km our airlines are covering per year, and compare with different countries' stats — but they should be middle-income countries as well, for a fair comparison.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="connector"><span>↓ with position established, test whether pricing and cost structure are justified</span></div>
+
+    <div class="frame cat-cost">
+      <div class="stage-num">3</div>
+      <div class="card">
+        <span class="tag">Cost &amp; price</span>
+        <h2>Cost structure &amp; price fairness</h2>
+        <p class="why">Combines the two original cost threads — COGS formation and price decomposition — since markup only means something once both sides exist.</p>
+        <ul class="items">
+          <li>Are the prices of our airways fair? Make a price decomposition, and calculate different indices such as the HHI index (does the state-owned factor play a role?).</li>
+          <li>COGS formation for the air companies: analyse and make a decomposition in as much detail as possible (airport fees and fuel prices may be different across different countries).</li>
+          <li>Then compare with the price decomposition and understand the markup range. Then compare that markup range with international practices.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="connector"><span>↓ once costs and prices are mapped, size the actual demand behind them</span></div>
+
+    <div class="frame cat-demand">
+      <div class="stage-num">4</div>
+      <div class="card">
+        <span class="tag">Demand</span>
+        <h2>Demand-side analysis</h2>
+        <p class="why">What demand should look like on paper, and how it plays out against the closest substitute — rail — inside the country.</p>
+        <ul class="items">
+          <li>What demand is supposed to be for our country, given the population and income ranges (find average international standards for the given ranges to understand the demand side).</li>
+          <li>Make a comparison with alternative transportation within the country — for example, some directions could be more efficiently covered by railways. Why is this the case? What should we do to overcome it?</li>
+          <li>The shortest and longest trips by airways within the country, and the same for railways — and compare.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="connector"><span>↓ demand established, now check how it's actually being financed</span></div>
+
+    <div class="frame cat-finance">
+      <div class="stage-num">5</div>
+      <div class="card">
+        <span class="tag">Financing</span>
+        <h2>Financing &amp; investment</h2>
+        <p class="why">The capital side: how the current fleet and operations are actually being funded.</p>
+        <ul class="items">
+          <li>Analyse the financing side as well.</li>
+          <li>How much loans were taken by local airway companies, year by year, for the last 5 years — stock and flow (INN orqali tortmа CBU's database).</li>
+          <li>How much investment they attracted, and what the incentive of it was (can find in the press releases of these companies and financial statements) — subsidies from government as well.</li>
+          <li>Do they have a plan of IPO in the near future? Search on the internet.</li>
+          <li>Make calculations like Loans/Revenue and different indices and ratios for the visualisation, and compare with international airway companies' ratios to understand.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="connector"><span>↓ with financing mapped, look at the concrete near-term shift in capacity</span></div>
+
+    <div class="frame cat-opportunity">
+      <div class="stage-num">6</div>
+      <div class="card">
+        <span class="tag">Opportunity</span>
+        <h2>Near-term opportunity: the new airport</h2>
+        <p class="why">The most concrete, dated opportunity in the whole plan — worth isolating as its own stage rather than folding into general demand.</p>
+        <ul class="items">
+          <li>Make an analysis of the demand and opportunities that exist.</li>
+          <li>Make an analysis of the possible impact of the new airport in Tashkent: yearly turnover of it, yearly flights, etc. Search for forecasts.</li>
+          <li>Current situation of the market.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="connector"><span>↓ with the full internal picture built, compare it against markets that got this right</span></div>
+
+    <div class="frame cat-diagnosis">
+      <div class="stage-num">7</div>
+      <div class="card">
+        <span class="tag">Diagnosis</span>
+        <h2>Diagnosis: why the market lags, and global lessons</h2>
+        <p class="why">The synthesis step — everything gathered so far gets tested against why growth hasn't happened, and against who has solved this elsewhere.</p>
+        <ul class="items">
+          <li>Why is the market not improving and not going forward? Is there any specific reason behind it? Make an analysis of successful international practices, and draw conclusions for our case.</li>
+          <li>Which companies, in which countries, are successful, and why — and what we can take out of it.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="connector"><span>↓ everything above resolves into the final section</span></div>
+
+    <div class="frame cat-conclusion">
+      <div class="stage-num">8</div>
+      <div class="card">
+        <span class="tag">Synthesis</span>
+        <h2>Conclusion</h2>
+        <p class="why">Must answer four things directly, in this order.</p>
+        <ul class="items">
+          <li>What issues are we facing?</li>
+          <li>What measures should be taken?</li>
+          <li>What opportunities do we have?</li>
+          <li>Policy implications.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>Draft v2 — reorganized from supervisor's notes, 28 July 2026</footer>
+</div>
+</body>
+</html>
